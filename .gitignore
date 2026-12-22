@@ -1,0 +1,22 @@
+# secrets — never commit the Clothsy key
+.env
+.env.local
+.env.*.local
+
+# local app data: try-on result cache + credit ledger
+.data/
+
+# node / next
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# os
+.DS_Store

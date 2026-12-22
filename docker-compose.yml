@@ -1,0 +1,27 @@
+# Runs both halves of StyleShift. In development I usually run them directly
+# (see README) because the segmentation service is heavy to rebuild; this file
+# is here for a one-command start.
+services:
+  service:
+    build: ./service
+    ports:
+      - "8000:8000"
+    environment:
+      SEGMENTATION_MOCK: "${SEGMENTATION_MOCK:-0}"
+    # SegFormer weights are downloaded on first run; keep them in a volume.
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      SEGMENTATION_SERVICE_URL: "http://service:8000"
+    depends_on:
+      - service
+
+volumes:
+  hf-cache:
